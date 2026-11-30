@@ -91,9 +91,11 @@ export default function BeneficiosPage() {
       {/* Guia de Conservação & Cura */}
       <div className="bg-gradient-to-br from-amber-100/80 via-creme-100 to-amber-200/40 rounded-3xl p-6 sm:p-10 border border-amber-300/80 space-y-6">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-queijo text-fazenda-dark flex items-center justify-center font-bold text-2xl shadow-sm">
-            🧀
-          </div>
+          <img 
+            src="/logo-queijin.png" 
+            alt="Queijin" 
+            className="w-12 h-12 rounded-full object-contain shadow-sm" 
+          />
           <div>
             <h3 className="font-editorial text-2xl font-bold text-fazenda-dark">
               Guia Prático de Conservação na sua Casa

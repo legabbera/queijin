@@ -120,60 +120,69 @@ export default function CanvasStudioTab() {
     // 6. Box Central do Destaque / Combo
     ctx.fillStyle = '#FFFFFF';
     ctx.beginPath();
-    ctx.roundRect(100, 390, width - 200, 380, 30);
+    ctx.roundRect(100, 390, width - 200, 390, 30);
     ctx.fill();
     ctx.strokeStyle = '#FBBF24';
     ctx.lineWidth = 4;
     ctx.stroke();
 
-    // Ícone grande
-    ctx.font = '100px sans-serif';
-    ctx.fillText('🧀 🧈 🍯', width / 2, 510);
-
     // Nome do Combo
     ctx.fillStyle = '#78350F';
     ctx.font = 'bold 44px serif';
-    ctx.fillText(comboDestaque, width / 2, 600);
+    ctx.fillText(comboDestaque, width / 2, 610);
 
     // Preço Promocional
     ctx.fillStyle = '#15803D';
     ctx.font = 'black 58px sans-serif';
-    ctx.fillText(precoCombo, width / 2, 690);
+    ctx.fillText(precoCombo, width / 2, 695);
 
     ctx.fillStyle = '#78350F';
     ctx.font = 'italic 24px sans-serif';
-    ctx.fillText('*Lotes limitados. Garanta sua peça antes do esgotamento da van.', width / 2, 735);
+    ctx.fillText('*Lotes limitados. Garanta sua peça antes do esgotamento da van.', width / 2, 745);
 
-    // 7. Área do QR Code & Chamada
-    const qrImage = new Image();
-    qrImage.src = qrDataUrl;
-    qrImage.onload = () => {
-      // Box do QR Code
-      const qrBoxSize = 260;
-      const qrX = 140;
-      const qrY = 820;
+    // 7. Área do QR Code & Logo
+    const carregarImagem = (src) => new Promise((resolve) => {
+      const img = new Image();
+      img.src = src;
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+    });
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.roundRect(qrX - 15, qrY - 15, qrBoxSize + 30, qrBoxSize + 30, 20);
-      ctx.fill();
-      ctx.strokeStyle = '#D97706';
-      ctx.lineWidth = 3;
-      ctx.stroke();
+    Promise.all([carregarImagem(qrDataUrl), carregarImagem('/logo-queijin.png')]).then(([qrImg, logoImg]) => {
+      if (logoImg) {
+        ctx.drawImage(logoImg, width / 2 - 80, 415, 160, 160);
+      } else {
+        ctx.font = '100px sans-serif';
+        ctx.fillText('🧀 🧈 🍯', width / 2, 510);
+      }
 
-      ctx.drawImage(qrImage, qrX, qrY, qrBoxSize, qrBoxSize);
+      if (qrImg) {
+        const qrBoxSize = 260;
+        const qrX = 140;
+        const qrY = 820;
 
-      // Texto ao lado do QR
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#451A03';
-      ctx.font = 'bold 36px serif';
-      ctx.fillText('Reserve agora pelo celular!', 450, 890);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.roundRect(qrX - 15, qrY - 15, qrBoxSize + 30, qrBoxSize + 30, 20);
+        ctx.fill();
+        ctx.strokeStyle = '#D97706';
+        ctx.lineWidth = 3;
+        ctx.stroke();
 
-      ctx.fillStyle = '#78350F';
-      ctx.font = '26px sans-serif';
-      ctx.fillText('1. Aponte a câmera para o QR Code', 450, 950);
-      ctx.fillText('2. Escolha os queijos no cardápio', 450, 995);
-      ctx.fillText('3. Retire no ponto ou delivery local', 450, 1040);
+        ctx.drawImage(qrImg, qrX, qrY, qrBoxSize, qrBoxSize);
+
+        // Texto ao lado do QR
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#451A03';
+        ctx.font = 'bold 36px serif';
+        ctx.fillText('Reserve agora pelo celular!', 450, 890);
+
+        ctx.fillStyle = '#78350F';
+        ctx.font = '26px sans-serif';
+        ctx.fillText('1. Aponte a câmera para o QR Code', 450, 950);
+        ctx.fillText('2. Escolha os queijos no cardápio', 450, 995);
+        ctx.fillText('3. Retire no ponto ou delivery local', 450, 1040);
+      }
 
       // Rodapé: WhatsApp e Redes
       ctx.textAlign = 'center';
@@ -185,7 +194,7 @@ export default function CanvasStudioTab() {
       ctx.fillStyle = '#FFFFFF';
       ctx.font = 'black 34px sans-serif';
       ctx.fillText(`💬 PEDIDOS NO WHATSAPP: ${telefoneWhats}`, width / 2, 1205);
-    };
+    });
 
   }, [bairroNome, dataHora, tituloCard, comboDestaque, precoCombo, chamadaCTA, telefoneWhats, temaCor, qrDataUrl]);
 

@@ -144,9 +144,11 @@ export default function HomePage() {
                 <div className="bg-gradient-to-br from-amber-100 via-creme-200 to-amber-200/50 rounded-3xl p-6 sm:p-8 border border-amber-300/80 shadow-artesanal-lg relative overflow-hidden">
                   
                   <div className="text-center py-6">
-                    <span className="text-8xl drop-shadow-md select-none block animate-pulse-subtle">
-                      🧀
-                    </span>
+                    <img 
+                      src="/logo-queijin.png" 
+                      alt="Queijo Canastra Tradicional" 
+                      className="w-44 h-44 sm:w-52 sm:h-52 object-contain mx-auto drop-shadow-xl animate-pulse-subtle select-none" 
+                    />
                     <h3 className="font-editorial text-2xl font-bold text-fazenda-dark mt-4">
                       Queijo Canastra Real
                     </h3>

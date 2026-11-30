@@ -61,7 +61,11 @@ function AppContent() {
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div className="space-y-3 md:col-span-2">
               <div className="flex items-center gap-2">
-                <span className="text-3xl">🧀</span>
+                <img 
+                  src="/logo-queijin.png" 
+                  alt="Queijin Logo" 
+                  className="w-10 h-10 rounded-full object-contain shadow-sm" 
+                />
                 <span className="font-editorial text-2xl font-extrabold text-white">
                   Queijin
                 </span>

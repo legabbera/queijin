@@ -31,9 +31,11 @@ export default function Navbar() {
           onClick={() => setAbaAtiva('home')}
           className="flex items-center gap-3 cursor-pointer group select-none"
         >
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-queijo to-queijo-dark flex items-center justify-center shadow-md shadow-queijo/20 group-hover:scale-105 transition-transform border border-amber-200">
-            <span className="text-2xl drop-shadow-sm">🧀</span>
-          </div>
+          <img 
+            src="/logo-queijin.png" 
+            alt="Queijin Laticínios Artesanais" 
+            className="w-12 h-12 rounded-full object-contain shadow-md drop-shadow-sm group-hover:scale-105 transition-transform" 
+          />
           <div>
             <div className="flex items-center gap-1.5">
               <span className="font-editorial text-2xl sm:text-3xl font-extrabold tracking-tight text-fazenda-dark">

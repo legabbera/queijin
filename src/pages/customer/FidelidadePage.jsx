@@ -74,9 +74,11 @@ export default function FidelidadePage() {
           {/* Topo do Cartão */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-queijo text-fazenda-dark flex items-center justify-center font-bold text-2xl shadow-md">
-                🧀
-              </div>
+              <img 
+                src="/logo-queijin.png" 
+                alt="Queijin" 
+                className="w-12 h-12 rounded-full object-contain shadow-md" 
+              />
               <div>
                 <h3 className="font-editorial text-xl font-bold text-creme-50">
                   {clienteAtual.nome}

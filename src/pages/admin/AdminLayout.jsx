@@ -31,9 +31,11 @@ export default function AdminLayout({ children, abaAdmin, setAbaAdmin }) {
       <div className="bg-fazenda-dark text-creme-100 border-b border-white/10 px-4 sm:px-8 py-5">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-queijo text-fazenda-dark flex items-center justify-center font-bold text-2xl shadow-md">
-              🧀
-            </div>
+            <img 
+              src="/logo-queijin.png" 
+              alt="Queijin Logo" 
+              className="w-12 h-12 rounded-full object-contain shadow-md drop-shadow-sm border border-amber-400/40" 
+            />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="font-editorial text-2xl font-extrabold text-white">
