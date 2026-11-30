@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="cheeseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="60%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="topGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Circle -->
+  <circle cx="256" cy="256" r="240" fill="#78350F" />
+  <circle cx="256" cy="256" r="226" fill="#FFFDF9" />
+  
+  <!-- Cheese Wedge Body -->
+  <path d="M120 340 L392 340 L400 240 L120 180 Z" fill="url(#cheeseGrad)" stroke="#B45309" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Cheese Top -->
+  <path d="M120 180 L400 240 L350 150 L180 140 Z" fill="url(#topGrad)" stroke="#B45309" stroke-width="8" stroke-linejoin="round"/>
+  
+  <!-- Holes -->
+  <ellipse cx="230" cy="260" rx="30" ry="24" fill="#D97706" opacity="0.6"/>
+  <ellipse cx="320" cy="290" rx="22" ry="18" fill="#D97706" opacity="0.6"/>
+  <ellipse cx="170" cy="290" rx="16" ry="14" fill="#D97706" opacity="0.6"/>
+  <ellipse cx="280" cy="190" rx="24" ry="12" fill="#F59E0B" opacity="0.5"/>
+  <ellipse cx="200" cy="165" rx="18" ry="8" fill="#F59E0B" opacity="0.5"/>
+</svg>
