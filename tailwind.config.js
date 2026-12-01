@@ -31,8 +31,9 @@ export default {
         }
       },
       fontFamily: {
-        serif: ['"Fraunces"', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        serif: ['"Montserrat"', 'sans-serif'],
+        sans: ['"Montserrat"', 'sans-serif'],
+        editorial: ['"Montserrat"', 'sans-serif'],
       },
       boxShadow: {
         'artesanal': '0 8px 30px rgba(120, 53, 15, 0.08)',

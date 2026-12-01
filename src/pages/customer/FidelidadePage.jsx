@@ -1,24 +1,24 @@
 import React, { useState } from 'react';
 import { useQueijin } from '../../context/QueijinContext';
 import confetti from 'canvas-confetti';
-import { 
-  Award, 
-  Gift, 
-  Sparkles, 
-  CheckCircle2, 
-  ArrowRight, 
-  Calendar, 
-  Share2, 
+import {
+  Award,
+  Gift,
+  Sparkles,
+  CheckCircle2,
+  ArrowRight,
+  Calendar,
+  Share2,
   ShieldCheck,
   ShoppingBag
 } from 'lucide-react';
 
 export default function FidelidadePage() {
-  const { 
-    clienteAtual, 
-    fidelidadeConfig, 
-    simularNovaCompraFidelidade, 
-    setAbaAtiva 
+  const {
+    clienteAtual,
+    fidelidadeConfig,
+    simularNovaCompraFidelidade,
+    setAbaAtiva
   } = useQueijin();
 
   const [copiado, setCopiado] = useState(false);
@@ -47,7 +47,7 @@ export default function FidelidadePage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-10 pb-20">
-      
+
       {/* Cabeçalho */}
       <div className="text-center space-y-2">
         <span className="text-xs font-black uppercase tracking-widest text-queijo-dark inline-flex items-center gap-1.5">
@@ -63,21 +63,21 @@ export default function FidelidadePage() {
 
       {/* O CARTÃO DIGITAL ESTILO PASSAPORTE */}
       <div className="relative bg-gradient-to-br from-fazenda-dark via-fazenda to-fazenda-dark text-creme-100 rounded-3xl p-6 sm:p-8 shadow-artesanal-lg border border-amber-300/40 overflow-hidden">
-        
+
         {/* Marca d'água de queijo */}
         <div className="absolute -right-8 -bottom-8 text-9xl opacity-10 select-none pointer-events-none">
           🧀
         </div>
 
         <div className="relative z-10 space-y-6">
-          
+
           {/* Topo do Cartão */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
             <div className="flex items-center gap-3">
-              <img 
-                src="/logo-queijin.png" 
-                alt="Queijin" 
-                className="w-12 h-12 rounded-full object-contain shadow-md" 
+              <img
+                src="/logo-queijin.png"
+                alt="Queijin"
+                className="w-12 h-12 rounded-full object-contain shadow-md"
               />
               <div>
                 <h3 className="font-editorial text-xl font-bold text-creme-50">
@@ -108,7 +108,7 @@ export default function FidelidadePage() {
 
             {/* Barra de Progresso */}
             <div className="w-full bg-white/10 rounded-full h-2.5 overflow-hidden p-0.5 border border-white/10">
-              <div 
+              <div
                 className="bg-gradient-to-r from-queijo to-amber-300 h-full rounded-full transition-all duration-500 shadow-sm"
                 style={{ width: `${progresso}%` }}
               />
@@ -123,11 +123,10 @@ export default function FidelidadePage() {
                 return (
                   <div
                     key={index}
-                    className={`aspect-square rounded-2xl border flex flex-col items-center justify-center p-1 transition-all ${
-                      preenchido
+                    className={`aspect-square rounded-2xl border flex flex-col items-center justify-center p-1 transition-all ${preenchido
                         ? 'bg-amber-100 text-fazenda-dark border-queijo shadow-md shadow-queijo/20 transform scale-105'
                         : 'bg-white/5 border-white/15 text-creme-200/40'
-                    }`}
+                      }`}
                   >
                     {preenchido ? (
                       <span className="text-lg sm:text-2xl drop-shadow-sm select-none">

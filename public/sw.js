@@ -1,5 +1,5 @@
 // Service Worker PWA - Queijin Laticínios Móveis
-const CACHE_NAME = 'queijin-cache-v2';
+const CACHE_NAME = 'queijin-cache-v3';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -7,7 +7,13 @@ const ASSETS_TO_CACHE = [
   '/favicon.png',
   '/logo-queijin.png',
   '/icon-192.png',
-  '/icon-512.png'
+  '/icon-512.png',
+  '/images/hero-1.jpg',
+  '/images/hero-2.jpg',
+  '/images/hero-3.jpg',
+  '/images/destaque-1.jpg',
+  '/images/destaque-2.jpg',
+  '/images/destaque-3.jpg'
 ];
 
 self.addEventListener('install', (event) => {

@@ -6,12 +6,13 @@
   body {
     background-color: #FDF8EE;
     color: #451A03;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Montserrat', sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
   
   h1, h2, h3, h4, .font-editorial {
-    font-family: 'Fraunces', serif;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: -0.02em;
   }
 }
 
