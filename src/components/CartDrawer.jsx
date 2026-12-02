@@ -104,20 +104,20 @@ export default function CartDrawer() {
       />
 
       {/* Drawer */}
-      <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-creme-100 shadow-2xl flex flex-col border-l border-fazenda/10 animate-in slide-in-from-right duration-300">
+      <div className="fixed inset-y-0 right-0 w-full sm:max-w-md flex justify-end">
+        <div className="w-full h-[100dvh] bg-creme-100 shadow-2xl flex flex-col border-l border-fazenda/10 animate-in slide-in-from-right duration-300 overflow-hidden">
           
           {/* Header */}
-          <div className="px-5 py-4 border-b border-fazenda/10 bg-creme-50 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-queijo/20 text-queijo-dark flex items-center justify-center font-bold">
+          <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-fazenda/10 bg-creme-50 flex items-center justify-between gap-2 flex-shrink-0">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-queijo/20 text-queijo-dark flex items-center justify-center font-bold flex-shrink-0">
                 <ShoppingBag className="w-5 h-5 text-fazenda" />
               </div>
-              <div>
-                <h3 className="font-editorial text-lg font-bold text-fazenda-dark">
+              <div className="min-w-0">
+                <h3 className="font-editorial text-base sm:text-lg font-bold text-fazenda-dark truncate">
                   {sucessoDisparo ? 'Reserva Enviada!' : 'Reserva do Lote'}
                 </h3>
-                <p className="text-[11px] text-fazenda-light">
+                <p className="text-[11px] text-fazenda-light truncate">
                   {sucessoDisparo
                     ? `${bairroSelecionado.bairro} (${bairroSelecionado.grupo_codigo || '#VIP'}) • ${bairroSelecionado.dia_semana}`
                     : `${totalItens} ${totalItens === 1 ? 'item reservado' : 'itens reservados'} para entrega local`}
@@ -126,7 +126,8 @@ export default function CartDrawer() {
             </div>
             <button
               onClick={fecharDrawer}
-              className="p-2 text-fazenda-light hover:text-fazenda-dark rounded-xl hover:bg-amber-100 transition-colors"
+              aria-label="Fechar carrinho"
+              className="p-2 text-fazenda-light hover:text-fazenda-dark rounded-xl hover:bg-amber-100 transition-colors flex-shrink-0"
             >
               <X className="w-5 h-5" />
             </button>
@@ -208,18 +209,18 @@ export default function CartDrawer() {
           ) : (
           <>
           {/* Conteúdo com Scroll */}
-          <div className="flex-1 overflow-y-auto p-5 space-y-5">
+          <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-5 space-y-4 sm:space-y-5">
 
             {/* Configuração do Bairro e Modalidade */}
-            <div className="bg-white rounded-2xl p-4 border border-amber-200/60 shadow-sm space-y-3">
-              <div className="flex items-center justify-between">
+            <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-amber-200/60 shadow-sm space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <label className="text-xs font-bold text-fazenda uppercase tracking-wider flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-queijo" /> Parada do Bairro:
+                  <MapPin className="w-3.5 h-3.5 text-queijo flex-shrink-0" /> Parada do Bairro:
                 </label>
                 <select
                   value={bairroSelecionado.id}
                   onChange={(e) => setBairroId(e.target.value)}
-                  className="bg-creme-100 text-xs font-bold text-fazenda-dark rounded-lg px-2.5 py-1.5 border border-amber-200 focus:outline-none focus:ring-2 focus:ring-queijo"
+                  className="bg-creme-100 text-xs font-bold text-fazenda-dark rounded-lg px-2.5 py-1.5 border border-amber-200 focus:outline-none focus:ring-2 focus:ring-queijo max-w-full"
                 >
                   {bairros.map(b => (
                     <option key={b.id} value={b.id}>
@@ -495,24 +496,24 @@ export default function CartDrawer() {
             </div>
 
             {/* Identificação do Cliente */}
-            <div className="bg-white rounded-2xl p-4 border border-amber-200/60 shadow-sm space-y-2.5">
+            <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-amber-200/60 shadow-sm space-y-2.5">
               <label className="text-xs font-bold text-fazenda uppercase tracking-wider block">
                 Seus Dados para o Comprovante:
               </label>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <input
                   type="text"
                   placeholder="Seu Nome"
                   value={nomeCliente}
                   onChange={(e) => setNomeCliente(e.target.value)}
-                  className="w-full text-xs p-2 rounded-xl border border-amber-200 bg-creme-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-queijo"
+                  className="w-full text-xs p-2.5 rounded-xl border border-amber-200 bg-creme-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-queijo"
                 />
                 <input
                   type="text"
                   placeholder="Seu WhatsApp"
                   value={whatsCliente}
                   onChange={(e) => setWhatsCliente(e.target.value)}
-                  className="w-full text-xs p-2 rounded-xl border border-amber-200 bg-creme-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-queijo"
+                  className="w-full text-xs p-2.5 rounded-xl border border-amber-200 bg-creme-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-queijo"
                 />
               </div>
             </div>
@@ -521,30 +522,30 @@ export default function CartDrawer() {
 
           {/* Rodapé com Totais e Botão de WhatsApp */}
           {carrinho.length > 0 && (
-            <div className="p-5 border-t border-fazenda/10 bg-creme-50 space-y-3 shadow-lg">
+            <div className="p-4 sm:p-5 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-fazenda/10 bg-creme-50 space-y-3 shadow-lg flex-shrink-0">
               <div className="space-y-1.5 text-xs text-fazenda-dark">
-                <div className="flex justify-between">
-                  <span className="text-fazenda-light">Subtotal dos produtos:</span>
-                  <span className="font-semibold">R$ {subtotal.toFixed(2)}</span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-fazenda-light truncate">Subtotal dos produtos:</span>
+                  <span className="font-semibold whitespace-nowrap">R$ {subtotal.toFixed(2)}</span>
                 </div>
                 
                 {modalidade === 'delivery' && (
-                  <div className="flex justify-between">
-                    <span className="text-fazenda-light">Taxa de Entrega ({bairroSelecionado.bairro}):</span>
-                    <span className="font-semibold">+R$ {taxaEntrega.toFixed(2)}</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-fazenda-light truncate">Taxa de Entrega ({bairroSelecionado.bairro}):</span>
+                    <span className="font-semibold whitespace-nowrap">+R$ {taxaEntrega.toFixed(2)}</span>
                   </div>
                 )}
 
                 {descontoAniversario > 0 && (
-                  <div className="flex justify-between text-pasto-dark font-semibold">
-                    <span>Desconto Aniversariante ({fidelidadeConfig.cupom_aniversario_porcentagem}%):</span>
-                    <span>-R$ {descontoAniversario.toFixed(2)}</span>
+                  <div className="flex items-center justify-between gap-2 text-pasto-dark font-semibold">
+                    <span className="truncate">Desconto Aniversariante ({fidelidadeConfig.cupom_aniversario_porcentagem}%):</span>
+                    <span className="whitespace-nowrap">-R$ {descontoAniversario.toFixed(2)}</span>
                   </div>
                 )}
 
-                <div className="flex justify-between text-base font-extrabold text-fazenda-dark pt-2 border-t border-fazenda/10">
-                  <span className="font-editorial text-lg">Total da Reserva:</span>
-                  <span className="text-xl text-fazenda-dark">R$ {totalGeral.toFixed(2)}</span>
+                <div className="flex items-center justify-between gap-2 text-base font-extrabold text-fazenda-dark pt-2 border-t border-fazenda/10">
+                  <span className="font-editorial text-base sm:text-lg">Total da Reserva:</span>
+                  <span className="text-lg sm:text-xl text-fazenda-dark whitespace-nowrap">R$ {totalGeral.toFixed(2)}</span>
                 </div>
               </div>
 
