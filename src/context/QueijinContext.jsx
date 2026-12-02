@@ -115,10 +115,12 @@ export function QueijinProvider({ children }) {
     const whats = dadosCliente.whatsapp || clienteAtual.whatsapp;
     const endereco = modalidade === 'delivery' ? (dadosCliente.endereco || enderecoDelivery || 'A informar no chat') : 'Retirada no ponto da van';
 
+    const tagGrupo = bairroSelecionado.grupo_codigo ? ` (${bairroSelecionado.grupo_codigo})` : '';
+
     let msg = `🧀 *NOVA RESERVA QUEIJIN — LATICÍNIOS ARTESANAIS* 🧀\n\n`;
     msg += `👤 *Cliente:* ${nome}\n`;
     msg += `📱 *WhatsApp:* ${whats}\n`;
-    msg += `📍 *Bairro da Parada:* ${bairroSelecionado.bairro} (${bairroSelecionado.dia_semana})\n`;
+    msg += `📍 *Bairro da Parada:* ${bairroSelecionado.bairro}${tagGrupo} — ${bairroSelecionado.dia_semana}\n`;
     msg += `🚚 *Modalidade:* ${modalidade === 'delivery' ? '🛵 Delivery no Bairro (+R$ ' + taxaEntrega.toFixed(2) + ')' : '🏪 Retirada no Ponto da Unidade Móvel'}\n`;
     if (modalidade === 'delivery') {
       msg += `🏠 *Endereço:* ${endereco}\n`;
@@ -151,6 +153,7 @@ export function QueijinProvider({ children }) {
       cliente_nome: nome,
       cliente_whatsapp: whats,
       bairro: bairroSelecionado.bairro,
+      grupo_codigo: bairroSelecionado.grupo_codigo || null,
       modalidade,
       itens: carrinho.map(c => ({ id: c.produto.id, nome: c.produto.nome, qtd: c.qtd, preco: c.produto.preco_tabela })),
       subtotal,
@@ -162,6 +165,77 @@ export function QueijinProvider({ children }) {
     };
 
     setReservas(prev => [novaReserva, ...prev]);
+
+    // Registrar ou atualizar cliente automaticamente no CRM com o bairro escolhido
+    const whatsLimpo = whats.replace(/\D/g, '');
+    setClientes(prev => {
+      const existente = prev.find(c => c.whatsapp.replace(/\D/g, '') === whatsLimpo);
+      if (existente) {
+        return prev.map(c =>
+          c.id === existente.id
+            ? {
+                ...c,
+                bairro_preferido: bairroSelecionado.bairro,
+                total_gasto: c.total_gasto + totalGeral,
+                total_compras: c.total_compras + 1,
+                ultima_compra: new Date().toISOString().split('T')[0]
+              }
+            : c
+        );
+      }
+      return [
+        {
+          id: `cli-${Date.now()}`,
+          nome,
+          whatsapp: whats,
+          bairro_preferido: bairroSelecionado.bairro,
+          grupo_codigo_atual: null,
+          entrou_grupo: false,
+          convite_grupo_enviado: false,
+          data_nascimento: '1990-01-01',
+          selos_fidelidade: 1,
+          total_gasto: totalGeral,
+          total_compras: 1,
+          ultima_compra: new Date().toISOString().split('T')[0],
+          aniversariante_mes: false
+        },
+        ...prev
+      ];
+    });
+  };
+
+  // CRM — Controle de Grupos por Bairro (#bairro001) — Fase 1 (R$ 0) & Gancho para Evolution API (Fase 2)
+  const marcarConviteGrupoEnviado = (clienteId) => {
+    setClientes(prev => prev.map(c =>
+      c.id === clienteId ? { ...c, convite_grupo_enviado: true } : c
+    ));
+  };
+
+  const alternarStatusGrupoCliente = (clienteId, grupoCodigo) => {
+    setClientes(prev => prev.map(c => {
+      if (c.id !== clienteId) return c;
+      const novoStatus = !c.entrou_grupo;
+      return {
+        ...c,
+        entrou_grupo: novoStatus,
+        grupo_codigo_atual: novoStatus ? (grupoCodigo || c.grupo_codigo_atual) : null,
+        convite_grupo_enviado: novoStatus ? true : c.convite_grupo_enviado
+      };
+    }));
+  };
+
+  const registrarEntradaGrupoClienteAtual = (grupoCodigo) => {
+    setClienteAtual(prev => ({
+      ...prev,
+      entrou_grupo: true,
+      grupo_codigo_atual: grupoCodigo || prev.grupo_codigo_atual,
+      convite_grupo_enviado: true
+    }));
+    setClientes(prev => prev.map(c =>
+      c.id === clienteAtual.id
+        ? { ...c, entrou_grupo: true, grupo_codigo_atual: grupoCodigo || c.grupo_codigo_atual, convite_grupo_enviado: true }
+        : c
+    ));
   };
 
   // Funções da Gestão (Backoffice)
@@ -222,7 +296,10 @@ export function QueijinProvider({ children }) {
       totalGeral,
       totalItens,
       simularNovaCompraFidelidade,
-      finalizarPedidoWhatsApp
+      finalizarPedidoWhatsApp,
+      marcarConviteGrupoEnviado,
+      alternarStatusGrupoCliente,
+      registrarEntradaGrupoClienteAtual
     }}>
       {children}
     </QueijinContext.Provider>

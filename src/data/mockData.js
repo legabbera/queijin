@@ -12,6 +12,8 @@ export const BAIRROS_INICIAIS = [
   {
     id: 'bairro-1',
     bairro: 'Tijuca',
+    grupo_codigo: '#TIJ01',
+    grupo_whatsapp_link: 'https://chat.whatsapp.com/QueijinGrupoTIJ01',
     dia_semana: 'Quarta-feira',
     data_parada: formatDataOffset(0), // Hoje
     horario_inicio: '08:00',
@@ -24,6 +26,8 @@ export const BAIRROS_INICIAIS = [
   {
     id: 'bairro-2',
     bairro: 'Copacabana',
+    grupo_codigo: '#COP01',
+    grupo_whatsapp_link: 'https://chat.whatsapp.com/QueijinGrupoCOP01',
     dia_semana: 'Quinta-feira',
     data_parada: formatDataOffset(1), // Amanhã
     horario_inicio: '08:30',
@@ -36,6 +40,8 @@ export const BAIRROS_INICIAIS = [
   {
     id: 'bairro-3',
     bairro: 'Leblon',
+    grupo_codigo: '#LEB01',
+    grupo_whatsapp_link: 'https://chat.whatsapp.com/QueijinGrupoLEB01',
     dia_semana: 'Sexta-feira',
     data_parada: formatDataOffset(2),
     horario_inicio: '08:00',
@@ -48,6 +54,8 @@ export const BAIRROS_INICIAIS = [
   {
     id: 'bairro-4',
     bairro: 'Barra da Tijuca',
+    grupo_codigo: '#BAR01',
+    grupo_whatsapp_link: 'https://chat.whatsapp.com/QueijinGrupoBAR01',
     dia_semana: 'Sábado',
     data_parada: formatDataOffset(3),
     horario_inicio: '07:30',
@@ -60,6 +68,8 @@ export const BAIRROS_INICIAIS = [
   {
     id: 'bairro-5',
     bairro: 'Botafogo',
+    grupo_codigo: '#BOT01',
+    grupo_whatsapp_link: 'https://chat.whatsapp.com/QueijinGrupoBOT01',
     dia_semana: 'Domingo',
     data_parada: formatDataOffset(4),
     horario_inicio: '08:00',
@@ -202,6 +212,9 @@ export const CLIENTES_INICIAIS = [
     nome: 'Ana Clara Souza',
     whatsapp: '(21) 98888-7711',
     bairro_preferido: 'Tijuca',
+    grupo_codigo_atual: '#TIJ01',
+    entrou_grupo: true,
+    convite_grupo_enviado: true,
     data_nascimento: `${HOJE.getFullYear()}-${String(HOJE.getMonth() + 1).padStart(2, '0')}-18`, // Aniversariante do Mês!
     selos_fidelidade: 7,
     total_gasto: 524.00,
@@ -214,6 +227,9 @@ export const CLIENTES_INICIAIS = [
     nome: 'Carlos Eduardo Lima',
     whatsapp: '(21) 99123-4567',
     bairro_preferido: 'Copacabana',
+    grupo_codigo_atual: null,
+    entrou_grupo: false,
+    convite_grupo_enviado: false,
     data_nascimento: '1984-06-12',
     selos_fidelidade: 4,
     total_gasto: 310.00,
@@ -226,6 +242,9 @@ export const CLIENTES_INICIAIS = [
     nome: 'Mariana Silveira',
     whatsapp: '(21) 97654-3210',
     bairro_preferido: 'Leblon',
+    grupo_codigo_atual: '#LEB01',
+    entrou_grupo: true,
+    convite_grupo_enviado: true,
     data_nascimento: '1992-03-29',
     selos_fidelidade: 9,
     total_gasto: 890.00,
@@ -238,6 +257,9 @@ export const CLIENTES_INICIAIS = [
     nome: 'Rodrigo Fontes',
     whatsapp: '(21) 98111-2233',
     bairro_preferido: 'Barra da Tijuca',
+    grupo_codigo_atual: null,
+    entrou_grupo: false,
+    convite_grupo_enviado: false,
     data_nascimento: `${HOJE.getFullYear()}-${String(HOJE.getMonth() + 1).padStart(2, '0')}-05`, // Aniversariante do Mês!
     selos_fidelidade: 10,
     total_gasto: 1140.00,
@@ -251,6 +273,9 @@ export const CLIENTES_INICIAIS = [
     nome: 'Camila Meireles',
     whatsapp: '(21) 98333-9988',
     bairro_preferido: 'Botafogo',
+    grupo_codigo_atual: null,
+    entrou_grupo: false,
+    convite_grupo_enviado: true,
     data_nascimento: '1997-12-04',
     selos_fidelidade: 2,
     total_gasto: 154.00,

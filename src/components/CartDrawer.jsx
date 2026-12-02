@@ -1,6 +1,21 @@
 import React, { useState } from 'react';
 import { useQueijin } from '../context/QueijinContext';
-import { X, ShoppingBag, Trash2, Plus, Minus, MessageCircle, MapPin, Truck, Store, Gift, Sparkles, CheckCircle2 } from 'lucide-react';
+import {
+  X,
+  ShoppingBag,
+  Trash2,
+  Plus,
+  Minus,
+  MessageCircle,
+  MapPin,
+  Truck,
+  Store,
+  Gift,
+  CheckCircle2,
+  Users,
+  ExternalLink,
+  Bell
+} from 'lucide-react';
 
 export default function CartDrawer() {
   const {
@@ -24,14 +39,22 @@ export default function CartDrawer() {
     clienteAtual,
     fidelidadeConfig,
     finalizarPedidoWhatsApp,
+    registrarEntradaGrupoClienteAtual,
     setAbaAtiva
   } = useQueijin();
 
   const [nomeCliente, setNomeCliente] = useState(clienteAtual.nome);
   const [whatsCliente, setWhatsCliente] = useState(clienteAtual.whatsapp);
   const [sucessoDisparo, setSucessoDisparo] = useState(false);
+  const [clicouGrupo, setClicouGrupo] = useState(false);
 
   if (!carrinhoAberto) return null;
+
+  const fecharDrawer = () => {
+    setSucessoDisparo(false);
+    setClicouGrupo(false);
+    setCarrinhoAberto(false);
+  };
 
   const handleCheckout = () => {
     finalizarPedidoWhatsApp({
@@ -40,17 +63,21 @@ export default function CartDrawer() {
       endereco: enderecoDelivery
     });
     setSucessoDisparo(true);
-    setTimeout(() => {
-      setSucessoDisparo(false);
-      setCarrinhoAberto(false);
-    }, 2500);
+  };
+
+  const handleEntrarGrupoBairro = () => {
+    registrarEntradaGrupoClienteAtual(bairroSelecionado.grupo_codigo);
+    setClicouGrupo(true);
+    if (bairroSelecionado.grupo_whatsapp_link) {
+      window.open(bairroSelecionado.grupo_whatsapp_link, '_blank', 'noopener,noreferrer');
+    }
   };
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
       {/* Backdrop */}
       <div 
-        onClick={() => setCarrinhoAberto(false)}
+        onClick={fecharDrawer}
         className="absolute inset-0 bg-fazenda-dark/60 backdrop-blur-sm transition-opacity animate-in fade-in"
       />
 
@@ -66,21 +93,98 @@ export default function CartDrawer() {
               </div>
               <div>
                 <h3 className="font-editorial text-lg font-bold text-fazenda-dark">
-                  Reserva do Lote
+                  {sucessoDisparo ? 'Reserva Enviada!' : 'Reserva do Lote'}
                 </h3>
                 <p className="text-[11px] text-fazenda-light">
-                  {totalItens} {totalItens === 1 ? 'item reservado' : 'itens reservados'} para entrega local
+                  {sucessoDisparo
+                    ? `${bairroSelecionado.bairro} (${bairroSelecionado.grupo_codigo || '#VIP'}) • ${bairroSelecionado.dia_semana}`
+                    : `${totalItens} ${totalItens === 1 ? 'item reservado' : 'itens reservados'} para entrega local`}
                 </p>
               </div>
             </div>
             <button
-              onClick={() => setCarrinhoAberto(false)}
+              onClick={fecharDrawer}
               className="p-2 text-fazenda-light hover:text-fazenda-dark rounded-xl hover:bg-amber-100 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
+          {/* TELA PÓS-RESERVA: CONVITE AUTOMÁTICO PARA O GRUPO VIP DO BAIRRO (#bairro001) */}
+          {sucessoDisparo ? (
+            <div className="flex-1 overflow-y-auto p-5 flex flex-col justify-between gap-6">
+              <div className="space-y-5">
+                {/* Confirmação */}
+                <div className="bg-white rounded-3xl p-5 border border-pasto/30 shadow-sm text-center space-y-2.5">
+                  <div className="w-14 h-14 rounded-2xl bg-pasto/15 text-pasto-dark flex items-center justify-center mx-auto">
+                    <CheckCircle2 className="w-8 h-8" />
+                  </div>
+                  <h4 className="font-editorial text-xl font-black text-fazenda-dark">
+                    Reserva Aberta no WhatsApp!
+                  </h4>
+                  <p className="text-xs text-fazenda-light leading-relaxed">
+                    Seu pedido para <strong className="text-fazenda-dark">{bairroSelecionado.bairro}</strong> ({bairroSelecionado.dia_semana}) foi montado no WhatsApp. Basta enviar a mensagem lá para confirmar seu lote!
+                  </p>
+                </div>
+
+                {/* Convite Automático Direcionado para o Grupo do Bairro (#bairro001) */}
+                {bairroSelecionado.grupo_whatsapp_link && (
+                  <div className="relative overflow-hidden rounded-3xl p-5 bg-gradient-to-br from-[#FEF3C7] via-amber-100 to-green-100 border-2 border-pasto/50 shadow-artesanal space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pasto text-white text-[10px] font-black uppercase tracking-wider shadow-sm">
+                        <Users className="w-3.5 h-3.5" />
+                        Grupo VIP do Bairro
+                      </span>
+                      {bairroSelecionado.grupo_codigo && (
+                        <span className="px-2.5 py-1 rounded-lg bg-fazenda-dark text-queijo font-mono text-[11px] font-black">
+                          {bairroSelecionado.grupo_codigo}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="space-y-1.5 text-left">
+                      <h5 className="font-editorial text-lg font-black text-fazenda-dark leading-tight">
+                        Entre no Grupo de {bairroSelecionado.bairro} e não perca nenhuma parada!
+                      </h5>
+                      <p className="text-xs text-fazenda leading-relaxed">
+                        Receba o <strong>horário exato da van</strong>, abertura de lotes frescos e <strong>ofertas relâmpago exclusivas</strong> do seu bairro.
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2 text-[11px] font-bold text-pasto-dark bg-white/80 rounded-xl px-3 py-2 border border-pasto/20">
+                      <Bell className="w-4 h-4 flex-shrink-0 text-pasto" />
+                      <span>Grupo silencioso (só avisos da van • zero spam)</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleEntrarGrupoBairro}
+                      className="w-full py-3.5 px-4 bg-gradient-to-r from-pasto to-pasto-dark hover:from-pasto-light hover:to-pasto text-white font-black text-xs sm:text-sm rounded-2xl shadow-lg shadow-pasto/25 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                    >
+                      <MessageCircle className="w-5 h-5 fill-white" />
+                      <span>
+                        {clicouGrupo
+                          ? `Convite Aberto (${bairroSelecionado.grupo_codigo || bairroSelecionado.bairro}) ✓`
+                          : `Entrar no Grupo ${bairroSelecionado.bairro} ${bairroSelecionado.grupo_codigo ? `(${bairroSelecionado.grupo_codigo})` : ''}`}
+                      </span>
+                      <ExternalLink className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="space-y-2 pt-3 border-t border-fazenda/10">
+                <button
+                  type="button"
+                  onClick={fecharDrawer}
+                  className="w-full py-3 bg-white hover:bg-creme-200 text-fazenda-dark font-bold text-xs rounded-2xl border border-amber-200 transition-colors"
+                >
+                  Fechar e Continuar Navegando
+                </button>
+              </div>
+            </div>
+          ) : (
+          <>
           {/* Conteúdo com Scroll */}
           <div className="flex-1 overflow-y-auto p-5 space-y-5">
 
@@ -326,6 +430,8 @@ export default function CartDrawer() {
                 🔒 Pagamento realizado apenas no momento da retirada ou entrega.
               </p>
             </div>
+          )}
+          </>
           )}
 
         </div>
