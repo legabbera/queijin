@@ -14,7 +14,12 @@ import {
   CheckCircle2,
   Users,
   ExternalLink,
-  Bell
+  Bell,
+  CreditCard,
+  Zap,
+  Banknote,
+  Copy,
+  Check
 } from 'lucide-react';
 
 export default function CartDrawer() {
@@ -36,6 +41,11 @@ export default function CartDrawer() {
     setModalidade,
     enderecoDelivery,
     setEnderecoDelivery,
+    formaPagamento,
+    setFormaPagamento,
+    trocoPara,
+    setTrocoPara,
+    pagamentosConfig,
     clienteAtual,
     fidelidadeConfig,
     finalizarPedidoWhatsApp,
@@ -47,8 +57,18 @@ export default function CartDrawer() {
   const [whatsCliente, setWhatsCliente] = useState(clienteAtual.whatsapp);
   const [sucessoDisparo, setSucessoDisparo] = useState(false);
   const [clicouGrupo, setClicouGrupo] = useState(false);
+  const [copiouChavePix, setCopiouChavePix] = useState(false);
 
   if (!carrinhoAberto) return null;
+
+  const maquininhaAtiva = pagamentosConfig?.maquininhas?.find(m => m.ativa);
+
+  const copiarChavePix = () => {
+    if (!pagamentosConfig?.pix?.chave) return;
+    navigator.clipboard?.writeText(pagamentosConfig.pix.chave);
+    setCopiouChavePix(true);
+    setTimeout(() => setCopiouChavePix(false), 2000);
+  };
 
   const fecharDrawer = () => {
     setSucessoDisparo(false);
@@ -60,7 +80,9 @@ export default function CartDrawer() {
     finalizarPedidoWhatsApp({
       nome: nomeCliente,
       whatsapp: whatsCliente,
-      endereco: enderecoDelivery
+      endereco: enderecoDelivery,
+      formaPagamento,
+      trocoPara
     });
     setSucessoDisparo(true);
   };
@@ -356,6 +378,121 @@ export default function CartDrawer() {
                 </div>
               </div>
             )}
+
+            {/* Forma de Pagamento: Pix, Crédito, Débito ou Dinheiro (Cash) */}
+            <div className="bg-white rounded-2xl p-4 border border-amber-200/60 shadow-sm space-y-3">
+              <label className="text-xs font-bold text-fazenda uppercase tracking-wider flex items-center gap-1.5">
+                <CreditCard className="w-3.5 h-3.5 text-queijo" /> Como prefere pagar?
+              </label>
+
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setFormaPagamento('pix')}
+                  className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2 ${
+                    formaPagamento === 'pix'
+                      ? 'bg-green-50 border-pasto text-pasto-dark font-extrabold ring-1 ring-pasto'
+                      : 'bg-creme-50 border-amber-200/60 text-fazenda-dark hover:bg-creme-100'
+                  }`}
+                >
+                  <Zap className="w-4 h-4 text-pasto flex-shrink-0" />
+                  <div>
+                    <span className="text-xs block leading-tight">Pix</span>
+                    <span className="text-[10px] text-pasto-dark font-semibold">Instantâneo</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setFormaPagamento('credito')}
+                  className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2 ${
+                    formaPagamento === 'credito'
+                      ? 'bg-amber-100/80 border-queijo text-fazenda-dark font-extrabold ring-1 ring-queijo'
+                      : 'bg-creme-50 border-amber-200/60 text-fazenda-dark hover:bg-creme-100'
+                  }`}
+                >
+                  <CreditCard className="w-4 h-4 text-queijo-dark flex-shrink-0" />
+                  <div>
+                    <span className="text-xs block leading-tight">Crédito</span>
+                    <span className="text-[10px] text-fazenda-light font-semibold">Maquininha</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setFormaPagamento('debito')}
+                  className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2 ${
+                    formaPagamento === 'debito'
+                      ? 'bg-amber-100/80 border-queijo text-fazenda-dark font-extrabold ring-1 ring-queijo'
+                      : 'bg-creme-50 border-amber-200/60 text-fazenda-dark hover:bg-creme-100'
+                  }`}
+                >
+                  <CreditCard className="w-4 h-4 text-fazenda flex-shrink-0" />
+                  <div>
+                    <span className="text-xs block leading-tight">Débito</span>
+                    <span className="text-[10px] text-fazenda-light font-semibold">Maquininha</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setFormaPagamento('dinheiro')}
+                  className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2 ${
+                    formaPagamento === 'dinheiro'
+                      ? 'bg-amber-100/80 border-queijo text-fazenda-dark font-extrabold ring-1 ring-queijo'
+                      : 'bg-creme-50 border-amber-200/60 text-fazenda-dark hover:bg-creme-100'
+                  }`}
+                >
+                  <Banknote className="w-4 h-4 text-pasto-dark flex-shrink-0" />
+                  <div>
+                    <span className="text-xs block leading-tight">Dinheiro</span>
+                    <span className="text-[10px] text-fazenda-light font-semibold">Cash na hora</span>
+                  </div>
+                </button>
+              </div>
+
+              {formaPagamento === 'pix' && pagamentosConfig?.pix?.chave && (
+                <div className="bg-green-50/90 rounded-xl p-2.5 border border-pasto/25 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-bold uppercase text-pasto-dark block">
+                      Chave Pix ({pagamentosConfig.pix.tipo_chave}) — pague na hora ou adiantado:
+                    </span>
+                    <span className="text-xs font-mono font-black text-fazenda-dark truncate block">
+                      {pagamentosConfig.pix.chave}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={copiarChavePix}
+                    className="px-2.5 py-1.5 bg-white hover:bg-green-100 text-pasto-dark font-extrabold text-[11px] rounded-lg border border-pasto/30 flex items-center gap-1 flex-shrink-0"
+                  >
+                    {copiouChavePix ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiouChavePix ? 'Copiada!' : 'Copiar'}</span>
+                  </button>
+                </div>
+              )}
+
+              {(formaPagamento === 'credito' || formaPagamento === 'debito') && (
+                <div className="bg-amber-50/80 rounded-xl p-2.5 border border-amber-200/60 text-[11px] text-fazenda-dark">
+                  💳 Levamos a maquininha <strong>{maquininhaAtiva ? maquininhaAtiva.provedor : 'da van'}</strong> (crédito, débito e aproximação) na parada e no delivery local.
+                </div>
+              )}
+
+              {formaPagamento === 'dinheiro' && (
+                <div className="space-y-1">
+                  <label className="text-[11px] font-semibold text-fazenda-dark block">
+                    Precisa de troco para quanto? (opcional)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ex: 100,00 ou 200,00 (deixe em branco se não precisar)"
+                    value={trocoPara}
+                    onChange={(e) => setTrocoPara(e.target.value)}
+                    className="w-full text-xs p-2 rounded-xl border border-amber-200 bg-creme-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-queijo"
+                  />
+                </div>
+              )}
+            </div>
 
             {/* Identificação do Cliente */}
             <div className="bg-white rounded-2xl p-4 border border-amber-200/60 shadow-sm space-y-2.5">

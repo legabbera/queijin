@@ -15,6 +15,7 @@ import BeneficiosPage from './pages/customer/BeneficiosPage';
 // Páginas da Gestão (Backoffice)
 import AdminLayout from './pages/admin/AdminLayout';
 import DashboardTab from './pages/admin/DashboardTab';
+import PagamentosTab from './pages/admin/PagamentosTab';
 import ProdutosTab from './pages/admin/ProdutosTab';
 import CrmTab from './pages/admin/CrmTab';
 import CanvasStudioTab from './pages/admin/CanvasStudioTab';
@@ -30,6 +31,7 @@ function AppContent() {
         <DemoBar />
         <AdminLayout abaAdmin={abaAdmin} setAbaAdmin={setAbaAdmin}>
           {abaAdmin === 'dashboard' && <DashboardTab />}
+          {abaAdmin === 'pagamentos' && <PagamentosTab />}
           {abaAdmin === 'produtos' && <ProdutosTab />}
           {abaAdmin === 'crm' && <CrmTab />}
           {abaAdmin === 'canvas' && <CanvasStudioTab />}

@@ -1,5 +1,5 @@
 // Service Worker PWA - Queijin Laticínios Móveis
-const CACHE_NAME = 'queijin-cache-v4';
+const CACHE_NAME = 'queijin-cache-v5';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',

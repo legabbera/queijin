@@ -292,6 +292,7 @@ export const RESERVAS_INICIAIS = [
     cliente_whatsapp: '(21) 98888-7711',
     bairro: 'Tijuca',
     modalidade: 'retirada', // 'retirada' ou 'delivery'
+    forma_pagamento: 'pix',
     itens: [
       { id: 'prod-1', nome: 'Queijo Canastra Tradicional Curado', qtd: 1, preco: 78.00 },
       { id: 'prod-7', nome: 'Doce de Leite Viçosa Puro Artesanal', qtd: 1, preco: 32.00 }
@@ -309,6 +310,7 @@ export const RESERVAS_INICIAIS = [
     cliente_whatsapp: '(21) 99876-1122',
     bairro: 'Tijuca',
     modalidade: 'delivery',
+    forma_pagamento: 'credito',
     itens: [
       { id: 'prod-2', nome: 'Queijo Meia Cura da Mantiqueira', qtd: 2, preco: 48.00 },
       { id: 'prod-4', nome: 'Manteiga de Garrafa do Serro', qtd: 1, preco: 36.00 }
@@ -326,6 +328,7 @@ export const RESERVAS_INICIAIS = [
     cliente_whatsapp: '(21) 97654-3210',
     bairro: 'Leblon',
     modalidade: 'retirada',
+    forma_pagamento: 'debito',
     itens: [
       { id: 'prod-3', nome: 'Queijo Canastra Real Reserva Especial', qtd: 1, preco: 96.00 },
       { id: 'prod-5', nome: 'Manteiga da Fazenda com Sal de Flor', qtd: 1, preco: 26.00 }
@@ -343,6 +346,7 @@ export const RESERVAS_INICIAIS = [
     cliente_whatsapp: '(21) 99123-4567',
     bairro: 'Copacabana',
     modalidade: 'delivery',
+    forma_pagamento: 'dinheiro',
     itens: [
       { id: 'prod-1', nome: 'Queijo Canastra Tradicional Curado', qtd: 1, preco: 78.00 }
     ],
@@ -359,6 +363,7 @@ export const RESERVAS_INICIAIS = [
     cliente_whatsapp: '(21) 98111-2233',
     bairro: 'Barra da Tijuca',
     modalidade: 'retirada',
+    forma_pagamento: 'pix',
     itens: [
       { id: 'prod-1', nome: 'Queijo Canastra Tradicional Curado', qtd: 2, preco: 78.00 },
       { id: 'prod-6', nome: 'Requeijão Moreno de Corte da Canastra', qtd: 1, preco: 39.00 }
@@ -371,6 +376,59 @@ export const RESERVAS_INICIAIS = [
     periodo: 'mes'
   }
 ];
+
+export const PAGAMENTOS_CONFIG_INICIAL = {
+  pix: {
+    ativo: true,
+    tipo_chave: 'telefone',
+    chave: '+5521974436415',
+    recebedor: 'QUEIJIN LATICINIOS ARTESANAIS',
+    cidade: 'RIO DE JANEIRO',
+    banco: 'Nubank / Banco Inter',
+    taxa_percentual: 0.00
+  },
+  taxas: {
+    dinheiro: 0.00,
+    pix: 0.00,
+    debito: 1.49,
+    credito: 3.19
+  },
+  maquininhas: [
+    {
+      id: 'maq-1',
+      apelido: 'Maquininha Principal (Van 01)',
+      provedor: 'Stone',
+      modelo: 'Smart POS com Chip 4G',
+      serial: 'STN-9482-QJ',
+      unidade: 'Unidade Móvel Principal',
+      taxa_debito: 1.49,
+      taxa_credito: 3.19,
+      aceita_pix_tela: true,
+      ativa: true
+    },
+    {
+      id: 'maq-2',
+      apelido: 'Maquininha Delivery Local',
+      provedor: 'Mercado Pago',
+      modelo: 'Point Air / Chip + Wi-Fi',
+      serial: 'MP-3301-DLV',
+      unidade: 'Delivery nos Bairros',
+      taxa_debito: 1.99,
+      taxa_credito: 3.49,
+      aceita_pix_tela: true,
+      ativa: true
+    }
+  ],
+  entradas_cash: [
+    {
+      id: 'cash-1',
+      descricao: 'Fundo de troco inicial da Van (Rota do Dia)',
+      valor: 150.00,
+      data: formatDataOffset(0),
+      hora: '07:15'
+    }
+  ]
+};
 
 export const FIDELIDADE_CONFIG_PADRAO = {
   meta_compras: 10,

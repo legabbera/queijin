@@ -4,7 +4,8 @@ import {
   PRODUTOS_INICIAIS, 
   CLIENTES_INICIAIS, 
   RESERVAS_INICIAIS, 
-  FIDELIDADE_CONFIG_PADRAO 
+  FIDELIDADE_CONFIG_PADRAO,
+  PAGAMENTOS_CONFIG_INICIAL
 } from '../data/mockData';
 
 const QueijinContext = createContext(null);
@@ -22,6 +23,11 @@ export function QueijinProvider({ children }) {
   const [bairroId, setBairroId] = useState('bairro-1'); // Tijuca padrão
   const [modalidade, setModalidade] = useState('retirada'); // 'retirada' ou 'delivery'
   const [enderecoDelivery, setEnderecoDelivery] = useState('');
+  const [formaPagamento, setFormaPagamento] = useState('pix'); // 'pix' | 'credito' | 'debito' | 'dinheiro'
+  const [trocoPara, setTrocoPara] = useState('');
+
+  // Configuração de Pagamentos, Maquininhas, Taxas, Pix e Cash
+  const [pagamentosConfig, setPagamentosConfig] = useState(PAGAMENTOS_CONFIG_INICIAL);
   
   // Catálogo de Produtos e Lotes
   const [produtos, setProdutos] = useState(PRODUTOS_INICIAIS);
@@ -114,6 +120,15 @@ export function QueijinProvider({ children }) {
     const nome = dadosCliente.nome || clienteAtual.nome;
     const whats = dadosCliente.whatsapp || clienteAtual.whatsapp;
     const endereco = modalidade === 'delivery' ? (dadosCliente.endereco || enderecoDelivery || 'A informar no chat') : 'Retirada no ponto da van';
+    const metodoEscolhido = dadosCliente.formaPagamento || formaPagamento || 'pix';
+    const trocoInformado = dadosCliente.trocoPara !== undefined ? dadosCliente.trocoPara : trocoPara;
+
+    const labelsPagamento = {
+      pix: '⚡ Pix Instantâneo',
+      credito: '💳 Cartão de Crédito (Maquininha)',
+      debito: '💳 Cartão de Débito (Maquininha)',
+      dinheiro: trocoInformado ? `💵 Dinheiro / Cash (Troco para R$ ${trocoInformado})` : '💵 Dinheiro / Cash (Sem troco)'
+    };
 
     const tagGrupo = bairroSelecionado.grupo_codigo ? ` (${bairroSelecionado.grupo_codigo})` : '';
 
@@ -122,6 +137,7 @@ export function QueijinProvider({ children }) {
     msg += `📱 *WhatsApp:* ${whats}\n`;
     msg += `📍 *Bairro da Parada:* ${bairroSelecionado.bairro}${tagGrupo} — ${bairroSelecionado.dia_semana}\n`;
     msg += `🚚 *Modalidade:* ${modalidade === 'delivery' ? '🛵 Delivery no Bairro (+R$ ' + taxaEntrega.toFixed(2) + ')' : '🏪 Retirada no Ponto da Unidade Móvel'}\n`;
+    msg += `💰 *Forma de Pagamento:* ${labelsPagamento[metodoEscolhido] || metodoEscolhido}\n`;
     if (modalidade === 'delivery') {
       msg += `🏠 *Endereço:* ${endereco}\n`;
     } else {
@@ -155,6 +171,8 @@ export function QueijinProvider({ children }) {
       bairro: bairroSelecionado.bairro,
       grupo_codigo: bairroSelecionado.grupo_codigo || null,
       modalidade,
+      forma_pagamento: metodoEscolhido,
+      troco_para: metodoEscolhido === 'dinheiro' ? trocoInformado : null,
       itens: carrinho.map(c => ({ id: c.produto.id, nome: c.produto.nome, qtd: c.qtd, preco: c.produto.preco_tabela })),
       subtotal,
       taxa_entrega: taxaEntrega,
@@ -260,6 +278,97 @@ export function QueijinProvider({ children }) {
     setFidelidadeConfig(prev => ({ ...prev, meta_compras: Number(novaMeta) }));
   };
 
+  // Funções de Pagamentos, Maquininhas, Taxas, Pix e Cash (estilo Ao Ponto)
+  const atualizarPixConfig = (dadosPix) => {
+    setPagamentosConfig(prev => ({
+      ...prev,
+      pix: { ...prev.pix, ...dadosPix }
+    }));
+  };
+
+  const atualizarTaxasPagamento = (novasTaxas) => {
+    setPagamentosConfig(prev => ({
+      ...prev,
+      taxas: {
+        dinheiro: Number(novasTaxas.dinheiro) || 0,
+        pix: Number(novasTaxas.pix) || 0,
+        debito: Number(novasTaxas.debito) || 0,
+        credito: Number(novasTaxas.credito) || 0
+      }
+    }));
+  };
+
+  const salvarMaquininha = (maqData) => {
+    const payload = {
+      ...maqData,
+      taxa_debito: Number(maqData.taxa_debito) || 0,
+      taxa_credito: Number(maqData.taxa_credito) || 0
+    };
+    setPagamentosConfig(prev => {
+      if (maqData.id) {
+        return {
+          ...prev,
+          maquininhas: prev.maquininhas.map(m => m.id === maqData.id ? { ...m, ...payload } : m)
+        };
+      }
+      return {
+        ...prev,
+        maquininhas: [
+          { ...payload, id: `maq-${Date.now()}`, ativa: true },
+          ...prev.maquininhas
+        ]
+      };
+    });
+  };
+
+  const excluirMaquininha = (id) => {
+    setPagamentosConfig(prev => ({
+      ...prev,
+      maquininhas: prev.maquininhas.filter(m => m.id !== id)
+    }));
+  };
+
+  const alternarMaquininhaAtiva = (id) => {
+    setPagamentosConfig(prev => ({
+      ...prev,
+      maquininhas: prev.maquininhas.map(m => m.id === id ? { ...m, ativa: !m.ativa } : m)
+    }));
+  };
+
+  const adicionarEntradaCash = ({ descricao, valor }) => {
+    const agora = new Date();
+    const nova = {
+      id: `cash-${Date.now()}`,
+      descricao: descricao || 'Reforço de caixa / troco em dinheiro',
+      valor: Number(valor) || 0,
+      data: agora.toISOString().split('T')[0],
+      hora: agora.toTimeString().slice(0, 5)
+    };
+    setPagamentosConfig(prev => ({
+      ...prev,
+      entradas_cash: [nova, ...(prev.entradas_cash || [])]
+    }));
+  };
+
+  const excluirEntradaCash = (id) => {
+    setPagamentosConfig(prev => ({
+      ...prev,
+      entradas_cash: (prev.entradas_cash || []).filter(c => c.id !== id)
+    }));
+  };
+
+  const calcularTaxaPagamento = (valor, metodo = 'dinheiro') => {
+    const v = Number(valor) || 0;
+    const m = (metodo || 'dinheiro').toLowerCase();
+    const taxaPct = Number(pagamentosConfig.taxas?.[m]) || 0;
+    const valorTaxa = v * (taxaPct / 100);
+    return {
+      taxaPct,
+      valorTaxa,
+      valorLiquido: v - valorTaxa
+    };
+  };
+
   return (
     <QueijinContext.Provider value={{
       modoVisao,
@@ -275,6 +384,19 @@ export function QueijinProvider({ children }) {
       setModalidade,
       enderecoDelivery,
       setEnderecoDelivery,
+      formaPagamento,
+      setFormaPagamento,
+      trocoPara,
+      setTrocoPara,
+      pagamentosConfig,
+      atualizarPixConfig,
+      atualizarTaxasPagamento,
+      salvarMaquininha,
+      excluirMaquininha,
+      alternarMaquininhaAtiva,
+      adicionarEntradaCash,
+      excluirEntradaCash,
+      calcularTaxaPagamento,
       produtos,
       salvarProduto,
       excluirProduto,

@@ -6,6 +6,7 @@ import {
   Users, 
   Palette, 
   MapPin, 
+  CreditCard,
   ArrowLeft, 
   Sparkles, 
   AlertTriangle 
@@ -19,8 +20,9 @@ export default function AdminLayout({ children, abaAdmin, setAbaAdmin }) {
 
   const abas = [
     { id: 'dashboard', label: 'Dashboard & KPIs', icon: LayoutDashboard },
+    { id: 'pagamentos', label: 'Pagamentos & Pix', icon: CreditCard },
     { id: 'produtos', label: 'Produtos & Validade', icon: Package, badge: itensVencendo > 0 ? `${itensVencendo} vencendo` : null },
-    { id: 'crm', label: 'CRM & Aniversários', icon: Users },
+    { id: 'crm', label: 'CRM & Grupos', icon: Users },
     { id: 'canvas', label: 'Estúdio MCP Canvas (QR)', icon: Palette, destaque: true },
     { id: 'rotas', label: 'Rotas & Paradas', icon: MapPin },
   ];
