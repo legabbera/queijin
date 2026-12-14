@@ -115,6 +115,18 @@ function AppContent() {
               <span>Tecnologia PWA</span> • <span>Vite + React</span>
             </p>
           </div>
+
+          <div className="mt-5 border-t border-white/10 pt-4 text-center text-xs text-creme-200/70">
+            Desenvolvido por:{" "}
+            <a
+              href="https://intelligence-ia.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-creme-100 underline-offset-4 transition hover:text-queijo hover:underline"
+            >
+              © 2026 intelligencIA. Todos os direitos reservados.
+            </a>
+          </div>
         </div>
       </footer>
     </div>
